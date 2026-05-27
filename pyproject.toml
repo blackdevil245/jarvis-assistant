@@ -1,0 +1,86 @@
+[tool.poetry]
+name = "jarvis-assistant"
+version = "0.1.0"
+description = "Jarvis AI Assistant - Autonomous task automation and voice-driven assistant"
+authors = ["Jarvis Development Team <team@jarvisai.com>"]
+readme = "README.md"
+packages = [
+    { include = "backend" },
+    { include = "cli" },
+    { include = "tests" }
+]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+fastapi = "^0.104.0"
+uvicorn = "^0.24.0"
+starlette = "^0.27.0"
+pydantic = "^2.4.0"
+pydantic-settings = "^2.0.0"
+sqlalchemy = "^2.0.0"
+psycopg2-binary = "^2.9.0"
+pymongo = "^4.5.0"
+mysql-connector-python = "^8.2.0"
+redis = "^5.0.0"
+tensorflow = "^2.14.0"
+torch = "^2.1.0"
+transformers = "^4.34.0"
+scikit-learn = "^1.3.0"
+spacy = "^3.7.0"
+nltk = "^3.8.0"
+pandas = "^2.1.0"
+numpy = "^1.26.0"
+polars = "^0.19.0"
+openai-whisper = "^20231117"
+tortoise-tts = "^2.0.0"
+librosa = "^0.10.0"
+pydub = "^0.25.0"
+SpeechRecognition = "^3.10.0"
+soundfile = "^0.12.0"
+sounddevice = "^0.4.0"
+typer = "^0.9.0"
+click = "^8.1.0"
+python-dotenv = "^1.0.0"
+pyyaml = "^6.0.0"
+toml = "^0.10.0"
+requests = "^2.31.0"
+httpx = "^0.25.0"
+aiohttp = "^3.9.0"
+python-multipart = "^0.0.6"
+email-validator = "^2.1.0"
+pillow = "^10.0.0"
+cryptography = "^41.0.0"
+python-json-logger = "^2.0.0"
+structlog = "^23.2.0"
+python-decouple = "^3.8"
+gunicorn = "^21.2.0"
+
+[tool.poetry.dev-dependencies]
+pytest = "^7.4.0"
+pytest-asyncio = "^0.21.0"
+pytest-cov = "^4.1.0"
+pytest-mock = "^3.12.0"
+black = "^23.11.0"
+flake8 = "^6.1.0"
+mypy = "^1.7.0"
+pylint = "^3.0.0"
+isort = "^5.13.0"
+
+[tool.poetry.scripts]
+jarvis = "cli.main:app"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 100
+target-version = ['py310', 'py311', 'py312']
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
